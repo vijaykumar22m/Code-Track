@@ -6,6 +6,34 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import './App.css';
 
+// Suppress ResizeObserver errors from Radix UI components
+const debounce = (fn, ms) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), ms);
+  };
+};
+
+const debouncedHandleResize = debounce(() => {
+  // Empty function to handle resize
+}, 100);
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('error', (e) => {
+    if (e.message === 'ResizeObserver loop completed with undelivered notifications.') {
+      const resizeObserverErrDiv = document.getElementById('webpack-dev-server-client-overlay-div');
+      const resizeObserverErr = document.getElementById('webpack-dev-server-client-overlay');
+      if (resizeObserverErr) {
+        resizeObserverErr.setAttribute('style', 'display: none');
+      }
+      if (resizeObserverErrDiv) {
+        resizeObserverErrDiv.setAttribute('style', 'display: none');
+      }
+    }
+  });
+}
+
 // Components
 import { Button } from './components/ui/button';
 import { Input } from './components/ui/input';
