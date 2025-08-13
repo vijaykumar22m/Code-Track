@@ -197,7 +197,7 @@ const Dashboard = ({ user, onLogout }) => {
     try {
       const params = new URLSearchParams();
       if (searchTerm) params.append('search', searchTerm);
-      if (selectedLanguage) params.append('language', selectedLanguage);
+      if (selectedLanguage && selectedLanguage !== 'all') params.append('language', selectedLanguage);
       if (showFavorites) params.append('favorites_only', 'true');
 
       const response = await axios.get(`${API}/snippets?${params}`);
