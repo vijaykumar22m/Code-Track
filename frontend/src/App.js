@@ -599,6 +599,22 @@ const Dashboard = ({ user, onLogout }) => {
 function App() {
   const { user, loading, login, register, logout } = useAuth();
 
+  // Suppress ResizeObserver errors globally
+  useEffect(() => {
+    const handleError = (event) => {
+      if (event.message && event.message.includes('ResizeObserver loop completed with undelivered notifications')) {
+        event.stopImmediatePropagation();
+        event.preventDefault();
+      }
+    };
+
+    window.addEventListener('error', handleError);
+    
+    return () => {
+      window.removeEventListener('error', handleError);
+    };
+  }, []);
+
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
