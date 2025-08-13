@@ -413,7 +413,7 @@ const Dashboard = ({ user, onLogout }) => {
                 </div>
                 <div>
                   <Label htmlFor="language">Language</Label>
-                  <Select value={formData.language} onValueChange={(value) => setFormData({ ...formData, language: value })}>
+                  <Select value={formData.language || ""} onValueChange={(value) => setFormData({ ...formData, language: value })}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select language" />
                     </SelectTrigger>
