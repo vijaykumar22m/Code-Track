@@ -361,7 +361,7 @@ const Dashboard = ({ user, onLogout }) => {
               className="pl-10"
             />
           </div>
-          <Select value={selectedLanguage} onValueChange={setSelectedLanguage}>
+          <Select value={selectedLanguage || ""} onValueChange={(value) => setSelectedLanguage(value === "all" ? "" : value)}>
             <SelectTrigger className="w-full sm:w-48">
               <SelectValue placeholder="Filter by language" />
             </SelectTrigger>
