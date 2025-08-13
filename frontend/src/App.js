@@ -338,7 +338,7 @@ const Dashboard = ({ user, onLogout }) => {
               <SelectValue placeholder="Filter by language" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All languages</SelectItem>
+              <SelectItem value="all">All languages</SelectItem>
               {getLanguageOptions().map((lang) => (
                 <SelectItem key={lang} value={lang}>
                   {lang}
